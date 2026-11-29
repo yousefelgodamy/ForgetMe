@@ -2,9 +2,9 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-import unexist.store as storage
-from unexist.browser import classify_listing, classify_search
-from unexist.models import Candidate
+import forgetme.store as storage
+from forgetme.browser import classify_listing, classify_search
+from forgetme.models import Candidate
 
 
 def test_new_submission_resets_followup_anchor(store, monkeypatch):

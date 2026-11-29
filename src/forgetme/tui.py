@@ -156,8 +156,8 @@ class HistoryScreen(FormScreen):
             yield Button("Close", id="cancel")
 
 
-class UnexistApp(App):
-    TITLE = "unexist"
+class ForgetMeApp(App):
+    TITLE = "ForgetMe"
     SUB_TITLE = "local privacy assistant"
     ENABLE_COMMAND_PALETTE = False
     CSS = """
@@ -205,7 +205,7 @@ class UnexistApp(App):
 
     def compose(self) -> ComposeResult:
         yield Header()
-        yield Static("UNEXIST  /  YOUR INFORMATION, UNDER YOUR CONTROL", id="hero", markup=False)
+        yield Static("FORGETME  /  YOUR INFORMATION, UNDER YOUR CONTROL", id="hero", markup=False)
         yield Static("", id="summary", markup=False)
         with Horizontal(id="toolbar"):
             yield Button("Profile", id="profile")

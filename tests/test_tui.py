@@ -1,11 +1,11 @@
 from textual.widgets import DataTable, Input, Select, TabbedContent
 
-from unexist.actions import add_listing
-from unexist.tui import AddListingScreen, ProfileScreen, UnexistApp, UpdateScreen
+from forgetme.actions import add_listing
+from forgetme.tui import AddListingScreen, ProfileScreen, ForgetMeApp, UpdateScreen
 
 
 async def test_dashboard_profile_and_listing_flow(store, sites):
-    app = UnexistApp(store, sites)
+    app = ForgetMeApp(store, sites)
     async with app.run_test(size=(140, 48)) as pilot:
         assert app.query_one("#sites-table", DataTable).row_count == 10
         await pilot.press("p")
@@ -41,8 +41,8 @@ async def test_dashboard_profile_and_listing_flow(store, sites):
 async def test_dashboard_starts_without_any_network_or_browser(store, sites, monkeypatch):
     def forbidden(*_args, **_kwargs):
         raise AssertionError("startup must remain offline")
-    monkeypatch.setattr("unexist.tui.BrowserSession", forbidden)
-    app = UnexistApp(store, sites)
+    monkeypatch.setattr("forgetme.tui.BrowserSession", forbidden)
+    app = ForgetMeApp(store, sites)
     async with app.run_test(size=(100, 35)) as pilot:
         await pilot.pause()
         assert app.query_one("#sites-table", DataTable).row_count == 10

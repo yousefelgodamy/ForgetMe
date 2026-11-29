@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from unexist.models import Profile, web_url
-from unexist.registry import load_sites, validate_site
-from unexist.store import private_write
+from forgetme.models import Profile, web_url
+from forgetme.registry import load_sites, validate_site
+from forgetme.store import private_write
 
 
 def custom():

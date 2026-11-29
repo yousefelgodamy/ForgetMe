@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "unexist"
+name = "forgetme"
 version = "0.1.0"
 description = "Local-first people-search removal assistant with a terminal dashboard"
 readme = "README.md"
@@ -14,13 +14,13 @@ dependencies = ["textual==8.2.8", "playwright==1.65.2"]
 dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
 
 [project.scripts]
-unexist = "unexist.cli:main"
+forgetme = "forgetme.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-unexist = ["data/*.json"]
+forgetme = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

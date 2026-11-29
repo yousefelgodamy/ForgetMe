@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from playwright.async_api import async_playwright
 
-from unexist.browser import BrowserSession, BrowserUnavailable, classify_search
+from forgetme.browser import BrowserSession, BrowserUnavailable, classify_search
 
 
 @pytest.mark.browser
@@ -11,7 +11,7 @@ async def test_real_browser_extracts_only_matching_cards_and_locks_session(store
     # Intercept every request. This test launches Chromium but does not contact a broker.
     async with async_playwright() as pw:
         if not Path(pw.chromium.executable_path).exists():
-            pytest.skip("Run unexist browser-install to test Chromium integration")
+            pytest.skip("Run forgetme browser-install to test Chromium integration")
     async with BrowserSession(store.data_dir, headless=True) as browser:
         await browser.context.route("**/*", lambda route: route.fulfill(status=200, content_type="text/html", body="""
             <html><body><main>

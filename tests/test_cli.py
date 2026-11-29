@@ -1,6 +1,6 @@
 import json
 
-from unexist.cli import main
+from forgetme.cli import main, parser
 
 
 def test_offline_commands_and_profile_redaction(store, profile, capsys):
@@ -23,3 +23,13 @@ def test_profile_via_prompts(store, monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(responses))
     assert main(["--data-dir", str(store.data_dir), "profile"]) == 0
     assert store.profile().full_name == "Example Person"
+
+
+def test_old_data_directory_setting_survives_rename(monkeypatch, tmp_path):
+    old = tmp_path / "existing-private"
+    new = tmp_path / "selected-private"
+    monkeypatch.delenv("FORGETME_DATA_DIR", raising=False)
+    monkeypatch.setenv("UNEXIST_DATA_DIR", str(old))
+    assert parser().parse_args(["status"]).data_dir == old
+    monkeypatch.setenv("FORGETME_DATA_DIR", str(new))
+    assert parser().parse_args(["status"]).data_dir == new

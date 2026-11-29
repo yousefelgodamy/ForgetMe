@@ -3,10 +3,10 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-import unexist.store as storage
-from unexist.actions import add_listing
-from unexist.models import Candidate, canonical_url
-from unexist.store import Store, private_write
+import forgetme.store as storage
+from forgetme.actions import add_listing
+from forgetme.models import Candidate, canonical_url
+from forgetme.store import Store, private_write
 
 
 def candidate():
@@ -20,6 +20,29 @@ def test_private_profile_and_permissions(store, profile):
     assert store.path.stat().st_mode & 0o777 == 0o600
     private_write(store.data_dir / "sites.json", "[]")
     assert (store.data_dir / "sites.json").stat().st_mode & 0o777 == 0o600
+
+
+def test_rename_reuses_existing_history_in_place(store, profile):
+    store.save_profile(profile)
+    listing_id = store.add_candidate("whitepages", candidate())
+    store.review(listing_id, "confirmed")
+    store.record_request(listing_id, "submitted")
+    legacy = store.data_dir / "unexist.sqlite3"
+    store.path.rename(legacy)
+
+    renamed = Store(store.data_dir)
+    assert renamed.path == legacy
+    assert renamed.profile() == profile
+    assert renamed.listing(listing_id)["request_status"] == "submitted"
+    assert not (store.data_dir / "forgetme.sqlite3").exists()
+
+
+def test_legacy_database_symlink_is_rejected(tmp_path):
+    data_dir = tmp_path / "private"
+    data_dir.mkdir()
+    (data_dir / "unexist.sqlite3").symlink_to(tmp_path / "elsewhere")
+    with pytest.raises(ValueError, match="symbolic link"):
+        Store(data_dir)
 
 
 def test_reject_and_deduplicate_survive_restart(store):
@@ -93,7 +116,7 @@ def test_symlinks_rejected(tmp_path):
     link.symlink_to(target)
     with pytest.raises(ValueError):
         Store(link)
-    (target / "unexist.sqlite3").symlink_to(tmp_path / "other")
+    (target / "forgetme.sqlite3").symlink_to(tmp_path / "other")
     with pytest.raises(ValueError):
         Store(target)
 

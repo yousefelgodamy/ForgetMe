@@ -16,7 +16,12 @@ from .store import private_dir
 
 
 # Browser binaries, like Python packages, live inside the virtual environment.
-os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(Path(sys.prefix) / "unexist-browsers"))
+# Reuse the previous installation rather than redownloading it after a rename.
+_browser_cache = Path(sys.prefix) / "forgetme-browsers"
+_legacy_browser_cache = Path(sys.prefix) / "unexist-browsers"
+if not _browser_cache.exists() and _legacy_browser_cache.is_dir():
+    _browser_cache = _legacy_browser_cache
+os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(_browser_cache))
 
 CHALLENGES = (
     "verify you are human", "verify you're human", "checking your browser",
@@ -129,7 +134,7 @@ class BrowserSession:
         except BlockingIOError:
             self.lock.close()
             self.lock = None
-            raise BrowserUnavailable("Another Unexist browser operation is active. Finish it first.") from None
+            raise BrowserUnavailable("Another ForgetMe browser operation is active. Finish it first.") from None
         try:
             self.playwright = await async_playwright().start()
             session_dir = private_dir(self.data_dir / "browser-session")
@@ -142,7 +147,7 @@ class BrowserSession:
             return self
         except (Error, OSError):
             await self.__aexit__(None, None, None)
-            raise BrowserUnavailable("Browser could not start. Run `unexist doctor`; install missing Chromium with `unexist browser-install`. If installed, check operating-system permissions.") from None
+            raise BrowserUnavailable("Browser could not start. Run `forgetme doctor`; install missing Chromium with `forgetme browser-install`. If installed, check operating-system permissions.") from None
         except BaseException:
             await self.__aexit__(None, None, None)
             raise
@@ -190,7 +195,7 @@ class BrowserSession:
         return self.statuses.get(page, 0)
 
     async def snapshot(self, page, status: int, site: Site) -> dict:
-        selector = site.card_selector or "[data-unexist-no-card]"
+        selector = site.card_selector or "[data-forgetme-no-card]"
         snapshot = await page.evaluate("""({selector, status}) => {
             const text = (document.body?.innerText || '').slice(0, 120000);
             const links = Array.from(document.querySelectorAll('a[href]')).slice(0, 2000).map(a => {
@@ -260,7 +265,7 @@ async def scan_sites(store, sites: list[Site], report, *, headless: bool = False
     """Commit each site independently so cancellation cannot discard earlier work."""
     profile = store.profile()
     if not profile:
-        raise ValueError("Create a local profile first with `unexist profile`.")
+        raise ValueError("Create a local profile first with `forgetme profile`.")
     automated = [site for site in sites if site.auto_discovery]
     for site in sites:
         if not site.auto_discovery:

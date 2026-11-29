@@ -42,7 +42,11 @@ def private_write(path: Path, text: str) -> None:
 class Store:
     def __init__(self, data_dir: Path):
         self.data_dir = private_dir(data_dir)
-        self.path = self.data_dir / "unexist.sqlite3"
+        self.path = self.data_dir / "forgetme.sqlite3"
+        legacy = self.data_dir / "unexist.sqlite3"
+        if not self.path.exists() and not self.path.is_symlink() and (legacy.exists() or legacy.is_symlink()):
+            # Reuse existing history in place; a brand change must not reset it.
+            self.path = legacy
         if self.path.is_symlink():
             raise ValueError("The database cannot be a symbolic link.")
         fd = os.open(self.path, os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0), 0o600)

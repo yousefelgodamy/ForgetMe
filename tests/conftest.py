@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from unexist.models import Profile
-from unexist.registry import load_sites
-from unexist.store import Store
+from forgetme.models import Profile
+from forgetme.registry import load_sites
+from forgetme.store import Store
 
 
 @pytest.fixture

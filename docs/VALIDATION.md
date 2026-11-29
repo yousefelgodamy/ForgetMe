@@ -1,6 +1,6 @@
 # Validation status
 
-Unexist distinguishes three levels of evidence:
+ForgetMe distinguishes three levels of evidence:
 
 1. **Offline tests:** synthetic parsing fixtures, private storage, reminders, CLI/TUI flows, and Chromium tests using intercepted HTML. These exercise application behavior, not a broker's production deletion system.
 2. **Public entry-page probes:** user-initiated navigation to public home and removal pages. These test reachability without sending a personal profile. Results are saved locally in the `probes` table. A blocked entry may still work in a manually operated browser.

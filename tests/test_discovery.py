@@ -1,6 +1,6 @@
 import pytest
 
-from unexist.browser import classify_listing, classify_search
+from forgetme.browser import classify_listing, classify_search
 
 
 PATHS = {

@@ -1,4 +1,4 @@
-"""Unexist's command interface. Sensitive values are entered in prompts, not flags."""
+"""ForgetMe's command interface. Sensitive values are entered in prompts, not flags."""
 
 from __future__ import annotations
 
@@ -78,14 +78,14 @@ async def wait_browser(message: str):
 def selected_sites(args, sites):
     ids = args.site or list(sites)
     if any(key not in sites for key in ids):
-        raise ValueError("Unknown site ID. Run `unexist sites` to list IDs.")
+        raise ValueError("Unknown site ID. Run `forgetme sites` to list IDs.")
     return [sites[key] for key in dict.fromkeys(ids)]
 
 
 def parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="unexist", description="Local people-search discovery and removal assistant. No network activity on startup.")
-    p.add_argument("--version", action="version", version=f"unexist {__version__}")
-    p.add_argument("--data-dir", type=Path, default=Path(os.environ.get("UNEXIST_DATA_DIR", "private-data")), help="private local directory (default: ./private-data)")
+    p = argparse.ArgumentParser(prog="forgetme", description="Local people-search discovery and removal assistant. No network activity on startup.")
+    p.add_argument("--version", action="version", version=f"forgetme {__version__}")
+    p.add_argument("--data-dir", type=Path, default=Path(os.environ.get("FORGETME_DATA_DIR", os.environ.get("UNEXIST_DATA_DIR", "private-data"))), help="private local directory (default: ./private-data)")
     commands = p.add_subparsers(dest="command")
     profile = commands.add_parser("profile", help="Create/edit the local profile")
     profile.add_argument("--show", action="store_true", help="Explicitly display saved personal details")
@@ -133,8 +133,8 @@ def run(args) -> int:
     store = Store(args.data_dir)
     sites = load_sites(store.data_dir)
     if args.command is None:
-        from .tui import UnexistApp
-        UnexistApp(store, sites).run()
+        from .tui import ForgetMeApp
+        ForgetMeApp(store, sites).run()
     elif args.command == "profile":
         if args.show:
             print(json.dumps(store.profile().to_dict() if store.profile() else {}, indent=2, ensure_ascii=False))
@@ -262,7 +262,7 @@ def run(args) -> int:
         print("Profile:", "saved" if store.profile() else "not configured")
         print("Sites:", len(sites))
         with sync_playwright() as pw:
-            print("Chromium:", "installed" if Path(pw.chromium.executable_path).exists() else "missing; run unexist browser-install")
+            print("Chromium:", "installed" if Path(pw.chromium.executable_path).exists() else "missing; run forgetme browser-install")
         print("No websites contacted.")
     return 0
 
@@ -277,12 +277,12 @@ def main(argv=None) -> int:
     except (ValueError, BrowserUnavailable) as error:
         # These exceptions contain only intentionally safe application messages.
         message = str(error) if not isinstance(error, json.JSONDecodeError) else "Invalid JSON configuration. Check private-data/sites.json."
-        print("unexist: " + clean_text(message, 400), file=sys.stderr)
+        print("forgetme: " + clean_text(message, 400), file=sys.stderr)
         return 1
     except (OSError, sqlite3.Error):
-        print("unexist: Local data could not be accessed. Check permissions and available disk space.", file=sys.stderr)
+        print("forgetme: Local data could not be accessed. Check permissions and available disk space.", file=sys.stderr)
         return 1
     except Exception:
         # Do not dump website responses, profile values or browser session paths.
-        print("unexist: Operation could not finish. Saved work is retained. Check setup with `unexist doctor`.", file=sys.stderr)
+        print("forgetme: Operation could not finish. Saved work is retained. Check setup with `forgetme doctor`.", file=sys.stderr)
         return 1

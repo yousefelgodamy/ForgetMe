@@ -1,7 +1,7 @@
 import pytest
 
-import unexist.browser as automation
-from unexist.models import Candidate, SearchResult
+import forgetme.browser as automation
+from forgetme.models import Candidate, SearchResult
 
 
 async def test_partial_scan_retains_candidates_and_marks_interruption(store, sites, profile, monkeypatch):

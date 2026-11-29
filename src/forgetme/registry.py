@@ -81,7 +81,7 @@ def validate_site(data: dict, *, custom: bool = True) -> Site:
 
 
 def load_sites(data_dir: Path) -> dict[str, Site]:
-    builtin = json.loads(files("unexist").joinpath("data/sites.json").read_text())
+    builtin = json.loads(files("forgetme").joinpath("data/sites.json").read_text())
     sites = {item["id"]: validate_site(item, custom=False) for item in builtin}
     path = data_dir / "sites.json"
     if path.exists():
