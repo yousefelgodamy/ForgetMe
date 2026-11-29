@@ -1,0 +1,18 @@
+# Exact runtime and test dependencies used for the first release.
+# Install inside .venv, then install the local package with pip install -e . --no-deps.
+greenlet==3.5.6
+iniconfig==2.3.1
+linkify-it-py==2.2.0
+markdown-it-py==4.3.0
+mdit-py-plugins==0.7.0
+mdurl==0.1.2
+packaging==26.4
+platformdirs==4.14.9
+playwright==1.65.2
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
+rich==15.0.0
+textual==8.2.8
+typing_extensions==4.16.0

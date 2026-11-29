@@ -1,0 +1,79 @@
+[
+  {
+    "id": "whitepages", "name": "Whitepages", "domain": "whitepages.com",
+    "search_url": "https://www.whitepages.com/name/{name_slug}/{location_slug}",
+    "removal_url": "https://www.whitepages.com/suppression-requests",
+    "instructions": "Search your name and location. Open the listing that belongs to you and save its URL. Paste that URL into the official suppression form. Confirm the record and complete any phone verification yourself. Record submission separately from a later absence check. Premium or other linked services may require separate requests.",
+    "auto_discovery": true, "profile_pattern": "/name/[^/?]+/[^/?]+/[A-Za-z0-9]+(?:/|$)",
+    "card_selector": ".person-card, .serp-card, [data-testid='person-card']",
+    "no_results": ["we couldn't find any results", "no matching people found"],
+    "validation": "experimental discovery; synthetic tests only; guided fallback available"
+  },
+  {
+    "id": "spokeo", "name": "Spokeo", "domain": "spokeo.com",
+    "search_url": "https://www.spokeo.com/{name_slug}",
+    "removal_url": "https://www.spokeo.com/optout",
+    "instructions": "Use the search page to find your own listing, refining location on the website if needed. Save each matching listing URL. Use the official opt-out form with the listing URL and an email address you control. Complete any challenge and email confirmation yourself. Repeat for distinct listings; opting out does not remove original public records.",
+    "auto_discovery": true, "profile_pattern": "/[^/?]+/[^/?]+/[^/?]+/[A-Za-z0-9]+(?:/|$)",
+    "card_selector": ".person-card, .search-result, [data-testid='person-card']",
+    "no_results": ["no matching people found", "we couldn't find any results"],
+    "validation": "experimental discovery; synthetic tests only; guided fallback available"
+  },
+  {
+    "id": "truepeoplesearch", "name": "TruePeopleSearch", "domain": "truepeoplesearch.com",
+    "search_url": "https://www.truepeoplesearch.com/results?name={name}&citystatezip={location}",
+    "removal_url": "https://www.truepeoplesearch.com/removal",
+    "instructions": "Start at the official removal page and follow its current instructions. Search your name and location, identify your own record, and use its removal action. Complete any CAPTCHA or email verification yourself. Save each separate record URL for follow-up.",
+    "auto_discovery": true, "profile_pattern": "/find/person/[^/?]+|/details[?].*rid=",
+    "card_selector": ".card-summary, .card, [data-testid='person-card']",
+    "no_results": ["we could not find any records", "no records found"],
+    "validation": "experimental discovery; synthetic tests only; guided fallback available"
+  },
+  {
+    "id": "fastpeoplesearch", "name": "FastPeopleSearch", "domain": "fastpeoplesearch.com",
+    "search_url": "https://www.fastpeoplesearch.com/name/{name_slug}_{location_slug}",
+    "removal_url": "https://www.fastpeoplesearch.com/removal",
+    "instructions": "Start the removal process at the official removal page, search for your record, and choose the matching listing. Complete the site's challenge and any email confirmation yourself. Save the listing URL and recheck it later.",
+    "auto_discovery": true, "profile_pattern": "/[^/?]+_ID_[A-Za-z0-9]+(?:/|$)",
+    "card_selector": ".card, .card-block, [data-testid='person-card']",
+    "no_results": ["no results found", "no records found"],
+    "validation": "experimental discovery; synthetic tests only; guided fallback available"
+  },
+  {
+    "id": "beenverified", "name": "BeenVerified", "domain": "beenverified.com",
+    "search_url": "https://www.beenverified.com/people/{name_slug}/",
+    "removal_url": "https://www.beenverified.com/svc/optout/search/optouts",
+    "instructions": "Open the official opt-out search (or follow Do Not Sell or Share My Personal Information from the website footer if the URL changes). Search and select your own record. Complete the verification email yourself. Save record URLs when available; record confirmation without assuming every related service was covered."
+  },
+  {
+    "id": "peoplefinders", "name": "PeopleFinders", "domain": "peoplefinders.com",
+    "search_url": "https://www.peoplefinders.com/people/{name_slug}",
+    "removal_url": "https://www.peoplefinders.com/manage",
+    "instructions": "Find your listing and use the website's current Manage or Do Not Sell or Share My Personal Information process. Save the listing URL, complete the required verification yourself, and record the request. If this entry URL changes, use the official site's privacy links."
+  },
+  {
+    "id": "intelius", "name": "Intelius", "domain": "intelius.com",
+    "search_url": "https://www.intelius.com/people-search/{name_slug}/",
+    "removal_url": "https://suppression.peopleconnect.us/",
+    "instructions": "Find your Intelius record. Its operator's PeopleConnect suppression portal provides the removal flow; verify that the official Intelius privacy footer still links there before providing information. Complete identity matching and verification yourself. Record which brands the portal explicitly says it covers; keep this listing's status separate."
+  },
+  {
+    "id": "ussearch", "name": "US Search", "domain": "ussearch.com",
+    "search_url": "https://www.ussearch.com/",
+    "removal_url": "https://suppression.peopleconnect.us/",
+    "instructions": "Search using the official site. Check its privacy footer for the current PeopleConnect suppression process before providing information. Complete identity matching and verification yourself. Record this site's outcome separately even if the portal lists multiple brands."
+  },
+  {
+    "id": "radaris", "name": "Radaris", "domain": "radaris.com",
+    "search_url": "https://radaris.com/p/{first}/{last}/",
+    "removal_url": "https://radaris.com/control/privacy",
+    "instructions": "Status unverified: first inspect the official Radaris domain and confirm that a people-search service and removal form are actually operating. The control/privacy URL is a legacy entry point, not a validated removal flow. If the site instead shows a notice or no working service, do not provide personal information; record the result as unresolved. If a current official removal flow exists, save your listing URL and follow its instructions.",
+    "validation": "legacy entry; verify current site status before attempting removal"
+  },
+  {
+    "id": "thatsthem", "name": "ThatsThem", "domain": "thatsthem.com",
+    "search_url": "https://thatsthem.com/name/{name_slug}/{location_slug}",
+    "removal_url": "https://thatsthem.com/optout",
+    "instructions": "Find your own listing and save its URL. Follow the official opt-out page, providing only the fields it requires to identify your record. Complete any challenge yourself and record the request. Check again later rather than treating submission as proof of removal."
+  }
+]

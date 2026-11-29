@@ -1,0 +1,14 @@
+.venv/
+private-data/
+.browser-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.env
+.env.*
+artifacts/
+*.sqlite*
